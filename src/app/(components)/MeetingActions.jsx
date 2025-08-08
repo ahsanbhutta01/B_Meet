@@ -44,7 +44,7 @@ const MeetingActions = () => {
       if(meetingLink){
          setIsLoading(true);
 
-         const formatedLink = meetingLink.includes('http') ? meetingLink : `${baseUrl}/video-meeting/${meetingLink}`
+         const formatedLink = meetingLink.includes('http' || 'https') ? meetingLink : `${baseUrl}/video-meeting/${meetingLink}`
          router.push(formatedLink)
          toast.success("Joining meeting...")
       }else{
